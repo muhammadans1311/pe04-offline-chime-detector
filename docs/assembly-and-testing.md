@@ -1,7 +1,7 @@
 # PCB Assembly and Bring-Up Log
 
 **Board:** PE-04 Chime Detector, KiCad V2 (22 November 2026)  
-**State:** Assembly and measurements to be recorded after soldering.
+We’ll use this log to record what happens when we solder the V2 board and power it up for the first time.
 
 ## Build history
 
@@ -23,7 +23,7 @@
 
 ## DC measurements
 
-Enter the actual values after assembly; nothing in this table is a measured result yet.
+These are the values we’ll check after assembly. We’ll fill in the measured column at the bench.
 
 | Test | Expected / target | Measured | Date |
 | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ Enter the actual values after assembly; nothing in this table is a measured resu
 
 ## If something fails
 
-Record the symptom first. Then check power, reference voltage, continuity, input/output signals and solder joints in that order. Do not write a root cause until the fault is actually isolated.
+We’ll write down what we see first. Then we’ll check power, the reference voltage, continuity, input and output signals, and solder joints. Once we isolate the fault, we’ll record what caused it.
 
 ## Photos and captures to add after soldering
 
@@ -59,4 +59,4 @@ images/bench/preamp-waveform.png
 images/bench/filter-sweep.png
 ```
 
-Only add photos and measurements taken from the real board. This is a student sound-alert demonstrator, not a certified smoke-alarm product.
+We’ll fill in this log with photos and measurements from the board we assemble. We’re developing this as a student prototype to demonstrate sound alerts. It has no smoke-alarm certification.

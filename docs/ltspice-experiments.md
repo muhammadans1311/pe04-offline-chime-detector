@@ -1,8 +1,6 @@
 # LTspice Microphone Front-End Experiments
 
-## Aim
-
-Before the integrated KiCad design, we used LTspice to test the basics of a microphone input: bias, small-signal amplification, analog filtering and the response of the 1.65 V reference at startup.
+Before we put the microphone circuit into the KiCad design, we used LTspice to work through the bias, gain and filtering. We also wanted to see how the 1.65 V reference settled after power-up.
 
 ## Early amplifier and RC-filter test
 
@@ -18,7 +16,7 @@ f = 1 / (2πRC)
 
 ![AC response](../images/ltspice/initial-ac-frequency-response.png)
 
-The plotted transfer ratio is `V(adc_out)/V(mic_raw)`. It includes amplifier gain and the output RC filter. The [saved cursor](../images/ltspice/initial-ac-gain-cursor.png) reads **+20.0777 dB at 2.0536624 kHz**. This is the number visible in the supplied LTspice plot.
+The plotted transfer ratio is `V(adc_out)/V(mic_raw)`. It includes amplifier gain and the output RC filter. The [saved cursor](../images/ltspice/initial-ac-gain-cursor.png) reads **+20.0777 dB at 2.0536624 kHz**.
 
 ## Transient response and supply noise
 
@@ -26,22 +24,20 @@ The plotted transfer ratio is `V(adc_out)/V(mic_raw)`. It includes amplifier gai
 
 We replaced the original ideal microphone-voltage test signal with a simple current-source model to explore the microphone bias path. We also checked whether the circuit could settle around its 1.65 V reference after power-up.
 
-A separate test applied a small 5 kHz ripple to the ideal 3.3 V rail. We explored an RC branch at the microphone supply to reduce the ripple seen by the input stage. These were early simulation exercises, not measurements on the PCB.
+We also added a small 5 kHz ripple to the simulated 3.3 V rail to see whether an RC branch at the microphone supply could reduce it.
 
 ## Op-amp model problem
 
-We tried importing a Microchip MCP6021-family PSpice model for the analog stages. A single-model test worked, but multi-stage cases ran into numerical convergence problems. We moved to generic LTspice op-amp models for the follow-up circuit exploration rather than assuming the imported vendor model was working correctly.
+We tried importing a Microchip MCP6021-family PSpice model for the analog stages. A single-model test worked, but multi-stage cases ran into numerical convergence problems. We switched to generic LTspice op-amp models so we could keep working on the circuit.
 
 We also experimented with an additional Sallen-Key filter stage. The original `.asc` file and matching plot for that run have not been added to GitHub, so we omit its filter-only attenuation numbers.
 
 ## Relation to the V2 PCB
 
-The V2 board uses an **AD8656ARZ** for preamplification and reference buffering, and a **TLV9062** for two cascaded filter sections. Those are not the devices in the early screenshot above. The V2 circuit will need its own simulation or measured sweep.
+The V2 board uses an **AD8656ARZ** for preamplification and reference buffering, and a **TLV9062** for two cascaded filter sections. We still need to run a sweep with the V2 parts in simulation or on the bench.
 
 ### Files to add when recovered
 
 - Original LTspice `.asc` schematic(s)
 - Any model files that can legally be redistributed; otherwise a manufacturer download link
 - Plot configuration and a saved run matching each screenshot
-
-We want anyone opening the project to be able to distinguish what we simulated early on from what is actually present in the V2 schematic.

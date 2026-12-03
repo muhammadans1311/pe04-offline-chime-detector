@@ -2,7 +2,7 @@
 
 ## The problem
 
-We started by recording different household alerts. We wanted to see whether frequency alone could tell a microwave completion beep from other noises. It couldn't. In a clap-only test, the first simple frequency trigger produced false events around 5.504 s and 9.088 s.
+We started by recording different household alerts. We tried using frequency alone to spot the microwave beep. On a recording with only hand claps, that first version triggered at about 5.504 s and 9.088 s.
 
 ![Doorbell and smoke-alarm test recordings](../images/audio/doorbell-and-smoke-detector-spectrogram.png)
 
@@ -42,7 +42,7 @@ The recorded-audio preprocessing included an offline Butterworth bandpass. Real-
 | `microwave_clap.wav` | 1 | 1 |
 | `claps_only.wav` | 0 | 0 |
 
-The four-file test was useful for catching a false-trigger problem, but it is not a measured accuracy rate. The original `.ipynb` notebook and `.wav` recordings are not yet in the repository, so another person cannot rerun these results from GitHub alone.
+On these four recordings, we got the expected alert count in every case. We still need to upload the original notebook and WAV files so others can rerun the test, and we’ll test more recordings when the board is running.
 
 ## Next experiments
 
@@ -58,4 +58,4 @@ software/goertzel/recordings/microwave_clap.wav
 software/goertzel/recordings/claps_only.wav
 ```
 
-These are suggested GitHub filenames. Use the real original filenames if yours differ; do not rename or reconstruct tests just to make the repository look complete.
+We’re planning to use these paths for the original files.

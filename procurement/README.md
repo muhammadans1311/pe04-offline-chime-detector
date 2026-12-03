@@ -1,6 +1,6 @@
 # PE-04 V2 | Assembly and purchasing
 
-The two spreadsheet supplements supplied by the team are dated **22 November 2026**. They contain **21 supplier lines** and quantities adding up to **27 individual electronic placements** on the V2 board. They are supplementary lists, not evidence that all project parts have been ordered, received or soldered.
+We put together two supplier spreadsheets on **22 November 2026**. They list **21 supplier lines** covering **27 component placements** on the V2 board. The full assembly BOM below covers the entire board.
 
 ## Files
 
@@ -9,7 +9,7 @@ The two spreadsheet supplements supplied by the team are dated **22 November 202
 - [Original supplement 1 - Excel](Partslist_Group_PE04_Supplement_1.xlsx)
 - [Original supplement 2 - Excel](Partslist_Group_PE04_Supplement_2.xlsx)
 
-The V2 PCB has 57 electronic component positions plus four mounting holes. All 61 appear in the assembly BOM. The 27 positions covered by the supplements have manufacturer codes, vendor information and reference assignments; the others retain their design values/footprints with procurement fields blank rather than inferred.
+The V2 PCB has 57 electronic component positions plus four mounting holes. All 61 appear in the assembly BOM. The 27 positions covered by the supplements have manufacturer codes, vendor information and reference assignments; we left the supplier fields blank for the remaining positions and kept their KiCad values and footprints.
 
 ## Selected part examples
 
@@ -22,10 +22,10 @@ The V2 PCB has 57 electronic component positions plus four mounting holes. All 6
 | SW1, SW2 | C&K PTS645SL50-2 LFS |
 | R20–R22 | YAGEO 330 Ω, 1%, 0805 |
 
-Supplementary price estimates in the Excel sheets were entered on 22 November 2026 and are not live quotations. Line amounts total approximately **€8.03 before VAT**, or **€9.55 including 19% VAT**, for these *supplementary* items only.
+We added the price estimates to the spreadsheets on 22 November 2026. Line amounts total approximately **€8.03 before VAT**, or **€9.55 including 19% VAT**, for these *supplementary* items only.
 
 ## Assembly notes
 
-The specific LED types are selected in the supplement, but the current design still uses 330 Ω series resistors. Verify expected current and visible brightness using those actual parts before soldering.
+We selected the LEDs listed above and kept the 330 Ω series resistors in V2. We’ll check current and brightness with those LEDs before soldering.
 
-Check that the full set of components, footprints and pin orientations matches the PCB revision used for assembly. The native KiCad files are in [hardware/current](../hardware/current/).
+Before assembly, we’ll compare the parts and their pin orientations with the footprints in the V2 project. The native KiCad files are in [hardware/current](../hardware/current/).

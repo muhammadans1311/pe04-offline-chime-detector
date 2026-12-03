@@ -2,18 +2,13 @@
 
 **Practical Electronics · Mechatronic Systems Engineering · Rhine-Waal University of Applied Sciences**
 
-**Project team**  
-Muhammad Ans and Ahmed Yehia developed this project together.
+I’m Muhammad Ans. Ahmed Yehia and I are working on this project together for our Practical Electronics course. We wanted to see if a small board could recognise a household chime and light up an LED. We designed it to do the audio processing on the ESP32-S3 so it can work offline.
 
-`ESP32-S3` · `KiCad 10` · `PCB design` · `Analog electronics` · `LTspice` · `Goertzel`
-
-We're working on a USB-C-powered board that listens for familiar household chimes and gives a visual indication using three LEDs. The idea is to identify the sound locally from its frequency and timing pattern rather than relying on cloud audio processing.
-
-Together, we analysed sound recordings, tested the microwave-beep detection method, explored the analog microphone circuit in LTspice and designed the KiCad schematic and PCB.
+We started with recordings and worked on the microphone circuit in LTspice while developing the schematic and two-layer PCB in KiCad. So far, we’ve tested the microwave beep detection on recordings. Soldering the board and running the detector on the ESP32-S3 are still ahead of us.
 
 ![PE-04 V2 PCB, angled KiCad 3D view](images/pcb/v2-pcb-3d-angle.png)
 
-*KiCad 3D view of the 22 November 2026 V2 design. This is a computer render, not a photograph of a soldered board.*
+*KiCad 3D view of the 22 November 2026 V2 design. We’ll add photos once we’ve assembled the board.*
 
 ## Project files
 
@@ -60,11 +55,11 @@ The schematic is organized into eight blocks: USB-C, the 3.3 V buck supply, micr
 
 ## Sound-analysis work
 
-We analysed a microwave chime, doorbell and smoke-alarm test sound. The microwave completion tone sits close to 2,050 Hz. We first tried frequency-based detection, but hand claps caused false triggers. The next offline Python version used a Goertzel tone check, tone-purity threshold and three-beep timing rule.
+We analysed a microwave chime, doorbell and smoke-alarm test sound. The microwave completion tone sits close to 2,050 Hz. Our first detector looked for that frequency, and it also triggered on hand claps. In the next Python version, we used Goertzel to check for the tone and added two checks: how dominant the tone was and whether three beeps arrived with the expected spacing.
 
 ![Doorbell and smoke-alarm test spectrogram](images/audio/doorbell-and-smoke-detector-spectrogram.png)
 
-The four development recordings gave alert counts of **1, 1, 1 and 0**, matching the expected counts for the two microwave recordings, the microwave-with-claps recording and the clap-only recording. This was an offline test on four files, not a measured accuracy rate for the finished device. Doorbell and smoke-alarm recognition still need separate detection rules.
+The four development recordings gave alert counts of **1, 1, 1 and 0**, matching the expected counts for the two microwave recordings, the microwave-with-claps recording and the clap-only recording. Those results are from the offline Python test. We still need to measure how well the detector works on the board. Doorbell and smoke-alarm recognition still need separate detection rules.
 
 [Read the sound-analysis notes](docs/sound-analysis.md)
 
@@ -74,7 +69,7 @@ We used LTspice to explore microphone biasing, the 1.65 V analog reference, prea
 
 ![Early LTspice AC sweep](images/ltspice/initial-ac-frequency-response.png)
 
-The saved early amplifier-plus-RC-filter simulation reads **+20.08 dB at 2.054 kHz** for `V(adc_out)/V(mic_raw)`. This plot belongs to that development circuit; it is not a measurement or complete simulation of the current AD8656ARZ/TLV9062 board.
+The saved early amplifier-plus-RC-filter simulation reads **+20.08 dB at 2.054 kHz** for `V(adc_out)/V(mic_raw)`. We ran that sweep on an early version of the circuit. We still need to measure the response of the V2 board.
 
 [View the original LTspice screenshots and notes](docs/ltspice-experiments.md)
 
@@ -91,4 +86,4 @@ The saved early amplifier-plus-RC-filter simulation reads **+20.08 dB at 2.054 k
 | Board soldering and first power-up | Pending |
 | ESP32 firmware and on-board sound recognition | Pending |
 
-After assembly we'll add board photographs, power measurements, analog test waveforms and the actual firmware results to the [build log](docs/assembly-and-testing.md). 
+After we assemble the board, we’ll add photos, power measurements, oscilloscope traces and firmware test results to the [build log](docs/assembly-and-testing.md).

@@ -1,6 +1,6 @@
 # PE-04 | Circuit Design (V2)
 
-The current schematic is revision **V2**, dated **22 November 2026**. It is divided into eight functional blocks. These are screenshots from our KiCad design, not redrawn diagrams.
+We split our **22 November 2026 V2** schematic into eight blocks in KiCad. Here’s how we take the signal from the microphone to the ESP32-S3 and the three LEDs.
 
 [Open the complete one-page A3 schematic (PDF)](../exports/PE04_V2_schematic.pdf) · [Editable KiCad schematic](../hardware/current/PE04_Chime_Detector.kicad_sch) · [V2 PCB](../hardware/current/PE04_Chime_Detector.kicad_pcb)
 
@@ -44,7 +44,7 @@ Av = 1 + (R9 / R10)
    = 11 V/V  ≈ 20.8 dB
 ```
 
-This is the intended resistor-ratio gain; no physical gain measurement has been made yet.
+That gives us a design gain of 11. We’ll measure the actual gain after assembly.
 
 ## 05 · Fourth-order active low-pass filter
 
@@ -57,7 +57,7 @@ The **TLV9062 (U5)** is used for two cascaded unity-gain Sallen-Key sections. Th
 | First (U5A) | R15/R16 = 2.49 kΩ | C12 = 8.2 nF; C14 = 10 nF |
 | Second (U5B) | R17/R18 = 2.67 kΩ | C15 = 22 nF; C16 = 3.3 nF |
 
-The complete filter response has not yet been confirmed by a matching-part simulation or measurements on assembled hardware.
+We still need to verify the full filter response with the V2 parts.
 
 ## 06 · ESP32 ADC input interface
 
@@ -65,7 +65,7 @@ The complete filter response has not yet been confirmed by a matching-part simul
 
 The filtered audio passes through **R19 = 220 Ω** to the `ADC_AUDIO` net, with **C18 = 1 nF** to ground. This is connected to **ESP32-S3 GPIO4 / ADC1_CH3**.
 
-The analog sampling rate still has to be chosen for firmware. The 16 kHz rate in the offline Python test was the recording-analysis rate, not a verified board ADC setting.
+We used 16 kHz to analyse the recordings in Python. We’ll choose the board’s ADC sampling rate when we write the firmware.
 
 ## 07 · ESP32-S3 control and programming
 
@@ -93,4 +93,4 @@ The supplier parts lists select Kingbright LEDs. The board labels read `Tone 1`,
 
 The [V2 PCB layout notes](pcb-layout.md) show the actual routing and KiCad 3D views. The complete editable KiCad project is in [`hardware/current/`](../hardware/current/), including local footprint/symbol libraries, two STEP models and the design-rule file. The [assembly BOM](../procurement/PE04_V2_Assembly_BOM.csv) comes from the V2 source.
 
-We still need to record KiCad ERC/DRC results and check the finished board after soldering. The schematic and renders show the design, not tested hardware.
+We still need to record KiCad ERC/DRC results and check the finished board after soldering.
