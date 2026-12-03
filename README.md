@@ -2,11 +2,14 @@
 
 **Practical Electronics · Mechatronic Systems Engineering · Rhine-Waal University of Applied Sciences**
 
+**Project team**  
+Muhammad Ans and Ahmed Yehia developed this project together.
+
 `ESP32-S3` · `KiCad 10` · `PCB design` · `Analog electronics` · `LTspice` · `Goertzel`
 
-I'm working on a USB-C-powered board that listens for familiar household chimes and gives a visual indication using three LEDs. The idea is to identify the sound locally from its frequency and timing pattern rather than relying on cloud audio processing.
+We're working on a USB-C-powered board that listens for familiar household chimes and gives a visual indication using three LEDs. The idea is to identify the sound locally from its frequency and timing pattern rather than relying on cloud audio processing.
 
-My part of the project has included analysing sound recordings, testing the microwave-beep detection method, working through the analog microphone circuit in LTspice and collaborating on the KiCad schematic and PCB design.
+Together, we analysed sound recordings, tested the microwave-beep detection method, explored the analog microphone circuit in LTspice and designed the KiCad schematic and PCB.
 
 ![PE-04 V2 PCB, angled KiCad 3D view](images/pcb/v2-pcb-3d-angle.png)
 
@@ -57,7 +60,7 @@ The schematic is organized into eight blocks: USB-C, the 3.3 V buck supply, micr
 
 ## Sound-analysis work
 
-I analysed a microwave chime, doorbell and smoke-alarm test sound. The microwave completion tone sits close to 2,050 Hz. I first tried frequency-based detection, but hand claps caused false triggers. The next offline Python version used a Goertzel tone check, tone-purity threshold and three-beep timing rule.
+We analysed a microwave chime, doorbell and smoke-alarm test sound. The microwave completion tone sits close to 2,050 Hz. We first tried frequency-based detection, but hand claps caused false triggers. The next offline Python version used a Goertzel tone check, tone-purity threshold and three-beep timing rule.
 
 ![Doorbell and smoke-alarm test spectrogram](images/audio/doorbell-and-smoke-detector-spectrogram.png)
 
@@ -67,7 +70,7 @@ The four development recordings gave alert counts of **1, 1, 1 and 0**, matching
 
 ## LTspice experiments
 
-I used LTspice to explore microphone biasing, the 1.65 V analog reference, preamplifier gain, filtering and transient behaviour. I also investigated a supplier op-amp model that had convergence issues in a multi-stage circuit.
+We used LTspice to explore microphone biasing, the 1.65 V analog reference, preamplifier gain, filtering and transient behaviour. We also investigated a supplier op-amp model that had convergence issues in a multi-stage circuit.
 
 ![Early LTspice AC sweep](images/ltspice/initial-ac-frequency-response.png)
 
