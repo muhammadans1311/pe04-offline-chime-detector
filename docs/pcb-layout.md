@@ -2,7 +2,7 @@
 
 **KiCad 10 · Two-layer PCB · Revision V2, 22 November 2026**
 
-I worked on this PCB as part of our Practical Electronics group project. The V2 board combines the USB-C supply, electret microphone front-end, active analog filter, ESP32-S3 and three LED indicators.
+We designed this PCB as part of our Practical Electronics group project. The V2 board combines the USB-C supply, electret microphone front-end, active analog filter, ESP32-S3 and three LED indicators.
 
 ## 3D board views
 
@@ -45,4 +45,4 @@ The actual PCB source, not the screenshot, is the reference for nets, layers, di
 
 The current repository contains the V2 design but **no published passing ERC/DRC report**. Before assembly we need to inspect clearances, any unconnected pads or track ends, the ESP32 antenna keep-out and the buck/analog routing. Soldering, first power-up and real voltage measurements are also pending.
 
-I'll add those results to the [assembly and bench-testing log](assembly-and-testing.md) when the board has been built.
+We'll add those results to the [assembly and bench-testing log](assembly-and-testing.md) when the board has been built.
